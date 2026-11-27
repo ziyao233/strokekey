@@ -282,6 +282,16 @@ main(int argc, char * const argv[])
 exit:
 	close(fd);
 
+	for (size_t i = 0; i < bctx.nBindings; i++) {
+		Key_Binding *b = &bctx.bindings[i];
+		SDL_DestroyTexture(b->texturePress);
+		SDL_DestroyTexture(b->textureRelease);
+	}
+	free(bctx.bindings);
+
+	libevdev_free(ictx.evdev);
+	close(fd);
+
 	SDL_DestroyRenderer(gctx.renderer);
 	SDL_DestroyWindow(gctx.window);
 	SDL_Quit();
